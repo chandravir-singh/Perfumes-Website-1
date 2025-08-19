@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Scents | E-commerce for Perfumes</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f8f8;
+            color: #1a202c;
+        }
+        .hero-image {
+            background-image: url('https://placehold.co/1920x800/e9d5ff/8b5cf6?text=Discover+Your+Signature+Scent');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        .btn-primary {
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #4c1d95;
+        }
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-sm py-4">
+        <nav class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+            <a href="#" class="text-3xl font-extrabold text-purple-700 tracking-wider">Aura Scents</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-600 hover:text-purple-600 font-medium">Home</a>
+                <a href="#shop" class="text-gray-600 hover:text-purple-600 font-medium">Shop All</a>
+                <a href="#about" class="text-gray-600 hover:text-purple-600 font-medium">About</a>
+                <a href="#contact" class="text-gray-600 hover:text-purple-600 font-medium">Contact</a>
+            </div>
+            <!-- Cart & Mobile Menu Button -->
+            <div class="flex items-center space-x-4">
+                <button id="cart-button" class="text-gray-600 hover:text-purple-600 relative">
+                    <!-- Shopping Cart SVG Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.186 1.696.657 1.696H17.5M19 19a2 2 0 11-4 0 2 2 0 014 0zm-4-4a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </button>
+                <button class="md:hidden text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative hero-image h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white">
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div class="relative z-10 p-6 md:p-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight drop-shadow-lg">
+                Discover Your Signature Scent
+            </h1>
+            <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
+                Elevate your aura with our curated collection of exquisite perfumes.
+            </p>
+            <a href="#shop" class="mt-8 inline-block bg-white text-purple-700 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transition-all transform hover:scale-105">
+                Shop The Collection
+            </a>
+        </div>
+    </section>
+
+    <!-- Product Listing Section -->
+    <section id="shop" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="text-3xl md:text-4xl font-semibold text-center text-gray-800 mb-12">Featured Perfumes</h2>
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be dynamically added here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 w-11/12 md:w-1/2 lg:w-1/3 max-h-[80vh] overflow-y-auto relative">
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-600 hover:text-gray-900">&times;</button>
+            <h3 class="text-2xl font-bold mb-6">Your Cart</h3>
+            <div id="cart-items" class="space-y-4">
+                <!-- Cart items will be dynamically added here -->
+                <p id="empty-cart-message" class="text-gray-500 text-center hidden">Your cart is empty.</p>
+            </div>
+            <div class="mt-8 flex justify-between items-center border-t pt-4">
+                <span class="text-lg font-semibold">Total: $<span id="cart-total">0.00</span></span>
+                <button class="btn-primary bg-purple-600 text-white font-bold py-3 px-6 rounded-full">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-gray-300">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <p class="text-sm">
+                &copy; 2024 Aura Scents. All Rights Reserved.
+            </p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <!-- Social Media Icons -->
+                <a href="#" class="hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.071 1.17.062 1.954.236 2.511.459a4.989 4.989 0 0 1 1.772 1.153 4.99 4.99 0 0 1 1.153 1.772c.223.557.397 1.341.459 2.511.062 1.266.071 1.646.071 4.85s-.012 3.584-.071 4.85c-.062 1.17-.236 1.954-.459 2.511a4.989 4.989 0 0 1-1.153 1.772 4.99 4.99 0 0 1-1.772 1.153c-.557.223-1.341.397-2.511.459-1.266.062-1.646.071-4.85.071s-3.584-.012-4.85-.071c-1.17-.062-1.954-.236-2.511-.459a4.989 4.989 0 0 1-1.772-1.153 4.99 4.99 0 0 1-1.153-1.772c-.223-.557-.397-1.341-.459-2.511-.062-1.266-.071-1.646-.071-4.85s.012-3.584.071-4.85c.062-1.17.236-1.954.459-2.511a4.989 4.989 0 0 1 1.153-1.772A4.99 4.99 0 0 1 3.763 2.623c.557-.223 1.341-.397 2.511-.459 1.266-.062 1.646-.071 4.85-.071zm0-2.163c-3.259 0-3.667.014-4.947.072-1.385.074-2.368.277-3.21.611-1.201.474-2.138 1.411-2.613 2.613-.334.842-.537 1.825-.611 3.21-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.074 1.385.277 2.368.611 3.21 1.58 3.961 6.848 5.485 10.155 5.485s8.575-1.524 10.155-5.485c.334-.842.537-1.825.611-3.21.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.074-1.385-.277-2.368-.611-3.21-1.58-3.961-6.848-5.485-10.155-5.485zm1.25 15.688a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm-2.5-3.375a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-1.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
+                </a>
+                <a href="#" class="hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.983c0-.996.177-1.233 1.286-1.233h2.714v-4h-3c-4.24 0-5 3.197-5 5.961v3.039z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Amber Glow', description: 'A warm, inviting scent with notes of amber and vanilla.', price: 79.99, image: 'https://placehold.co/400x600/fecaca/991b1b?text=Amber+Glow' },
+            { id: 2, name: 'Ocean Breeze', description: 'Fresh and clean, reminiscent of a seaside escape.', price: 85.00, image: 'https://placehold.co/400x600/bfdbfe/1e40af?text=Ocean+Breeze' },
+            { id: 3, name: 'Midnight Bloom', description: 'A rich, floral fragrance for evening elegance.', price: 95.50, image: 'https://placehold.co/400x600/e9d5ff/8b5cf6?text=Midnight+Bloom' },
+            { id: 4, name: 'Golden Hour', description: 'A vibrant, citrusy scent perfect for day wear.', price: 75.00, image: 'https://placehold.co/400x600/fef08a/a16207?text=Golden+Hour' },
+            { id: 5, name: 'Forest Whisper', description: 'Earthy and woody, a tribute to nature.', price: 89.00, image: 'https://placehold.co/400x600/d1fae5/065f46?text=Forest+Whisper' },
+            { id: 6, name: 'Urban Edge', description: 'Bold and modern with a hint of spice.', price: 92.25, image: 'https://placehold.co/400x600/e5e7eb/4b5563?text=Urban+Edge' },
+            { id: 7, name: 'Velvet Rose', description: 'Classic and luxurious, the essence of a blooming rose.', price: 88.75, image: 'https://placehold.co/400x600/fbcfe8/be185d?text=Velvet+Rose' },
+            { id: 8, name: 'Morning Dew', description: 'Light and airy, a crisp start to your day.', price: 68.99, image: 'https://placehold.co/400x600/dbeafe/1e3a8a?text=Morning+Dew' },
+        ];
+
+        let cart = [];
+
+        // Function to render products
+        function renderProducts() {
+            const productList = document.getElementById('product-list');
+            if (!productList) return;
+            productList.innerHTML = products.map(product => `
+                <div class="bg-white rounded-xl shadow-md p-6 product-card flex flex-col items-center">
+                    <img class="w-full h-80 object-cover rounded-md mb-4" src="${product.image}" alt="${product.name}">
+                    <h3 class="text-xl font-bold text-gray-800">${product.name}</h3>
+                    <p class="mt-2 text-gray-500 text-center text-sm">${product.description}</p>
+                    <span class="text-lg font-semibold text-purple-700 mt-4">$${product.price.toFixed(2)}</span>
+                    <button class="mt-4 w-full bg-purple-600 text-white font-semibold py-2 px-4 rounded-full btn-primary add-to-cart" data-id="${product.id}">Add to Cart</button>
+                </div>
+            `).join('');
+        }
+
+        // Function to render cart items
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalSpan = document.getElementById('cart-total');
+            const cartCountSpan = document.getElementById('cart-count');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+
+            if (!cartItemsContainer || !cartTotalSpan || !cartCountSpan || !emptyCartMessage) return;
+
+            let total = 0;
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+            } else {
+                emptyCartMessage.classList.add('hidden');
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="flex items-center space-x-4 border-b pb-4 last:border-b-0 last:pb-0">
+                        <img class="w-16 h-16 object-cover rounded" src="${item.image}" alt="${item.name}">
+                        <div class="flex-grow">
+                            <h4 class="font-bold">${item.name}</h4>
+                            <p class="text-sm text-gray-600">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <button class="text-red-500 hover:text-red-700 remove-from-cart" data-id="${item.id}">&times;</button>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotalSpan.textContent = total.toFixed(2);
+            cartCountSpan.textContent = cart.length;
+        }
+
+        // Add to cart event handler
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('add-to-cart')) {
+                const productId = parseInt(e.target.dataset.id);
+                const productToAdd = products.find(p => p.id === productId);
+                if (productToAdd) {
+                    cart.push(productToAdd);
+                    renderCart();
+                }
+            }
+        });
+
+        // Remove from cart event handler
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-from-cart')) {
+                const productId = parseInt(e.target.dataset.id);
+                const indexToRemove = cart.findIndex(item => item.id === productId);
+                if (indexToRemove !== -1) {
+                    cart.splice(indexToRemove, 1);
+                    renderCart();
+                }
+            }
+        });
+
+        // Modal functionality
+        const cartButton = document.getElementById('cart-button');
+        const cartModal = document.getElementById('cart-modal');
+        const closeModalButton = document.getElementById('close-modal');
+
+        if (cartButton && cartModal && closeModalButton) {
+            cartButton.addEventListener('click', () => {
+                cartModal.classList.remove('hidden');
+            });
+            closeModalButton.addEventListener('click', () => {
+                cartModal.classList.add('hidden');
+            });
+            window.addEventListener('click', (e) => {
+                if (e.target === cartModal) {
+                    cartModal.classList.add('hidden');
+                }
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCart();
+        });
+    </script>
+</body>
+</html>
